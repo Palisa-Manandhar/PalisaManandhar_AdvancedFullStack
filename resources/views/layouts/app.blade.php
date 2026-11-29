@@ -11,13 +11,29 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('students.index') }}">
+        <a class="navbar-brand" href="{{ auth()->check() ? route('students.index') : route('login') }}">
             Student & Course Management
         </a>
 
         <div class="navbar-nav">
-            <a class="nav-link" href="{{ route('students.index') }}">Students</a>
-            <a class="nav-link" href="{{ route('courses.index') }}">Courses</a>
+
+            @auth
+                <a class="nav-link" href="{{ route('students.index') }}">Students</a>
+                <a class="nav-link" href="{{ route('courses.index') }}">Courses</a>
+
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="nav-link btn btn-link">
+                        Logout
+                    </button>
+                </form>
+            @endauth
+
+            @guest
+                <a class="nav-link" href="{{ route('login') }}">Login</a>
+                <a class="nav-link" href="{{ route('register') }}">Register</a>
+            @endguest
+
         </div>
     </div>
 </nav>
